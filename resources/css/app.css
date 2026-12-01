@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@source "../views";
+@source "../js";
+@source "../../app/Livewire";
+@source "../../app/Ai";
+
+@theme {
+    --color-bg: #08090d;
+    --color-surface: #11131a;
+    --color-surface-2: #191c26;
+    --color-border: #252936;
+    --color-border-hi: #394052;
+    --color-text: #f0f2f8;
+    --color-muted: #9ba3b5;
+    --color-accent: #7778ff;
+    --color-accent-2: #a7a9ff;
+    --color-good: #55d6a5;
+    --color-bad: #ff7182;
+    --color-ok: #f2bd73;
+    --color-info: #66b9ff;
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+    color-scheme: dark;
+    --bg: #08090d;
+    --surface: #11131a;
+    --surface-2: #191c26;
+    --border: #252936;
+    --border-hi: #394052;
+    --text: #f0f2f8;
+    --muted: #9ba3b5;
+    --accent: #7778ff;
+    --accent-2: #a7a9ff;
+    --good: #55d6a5;
+    --bad: #ff7182;
+    --ok: #f2bd73;
+    --info: #66b9ff;
+}
+
+@layer base {
+    html {
+        min-width: 320px;
+        scroll-behavior: smooth;
+        background: var(--bg);
+    }
+
+    body {
+        min-width: 320px;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+        font: inherit;
+    }
+
+    button,
+    a,
+    input,
+    textarea,
+    select {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+        color: white;
+        background: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.wp-card {
+    border: 1px solid color-mix(in srgb, var(--border-hi) 62%, transparent);
+    border-radius: 1rem;
+    background:
+        linear-gradient(145deg, color-mix(in srgb, white 2.5%, transparent), transparent 55%),
+        color-mix(in srgb, var(--surface) 96%, transparent);
+    box-shadow: 0 18px 55px rgb(0 0 0 / 16%);
+}
+
+.wp-hero-grid {
+    background-image:
+        linear-gradient(to right, rgb(167 169 255 / 5%) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(167 169 255 / 5%) 1px, transparent 1px);
+    background-position: center top;
+    background-size: 44px 44px;
+    mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+.wp-score-ring__progress {
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transition: stroke-dasharray 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.wp-landing-ring {
+    animation: wp-ring-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    transform-origin: center;
+}
+
+.wp-sample-bar {
+    width: var(--bar-width, 0);
+    background: var(--bar-color, var(--accent));
+}
+
+@keyframes wp-ring-in {
+    from {
+        stroke-dasharray: 0 321;
+        opacity: 0.45;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

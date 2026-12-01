@@ -1,0 +1,124 @@
+/* Growl Container / Stack */
+.growl-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 20vw;
+    position: absolute;
+    right: 20px;
+    top: 15vh;
+}
+
+/* Base Growl Notification Style */
+.growl {
+    display: flex;
+    align-items: flex-start;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border-left: 5px solid transparent;
+    position: relative;
+    animation: slideIn 0.3s ease-out forwards;
+    transition: all 0.3s ease;
+}
+
+.growl:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
+/* Icon Wrapper */
+.growl-icon {
+    flex-shrink: 0;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.growl-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Content (Title & Message) */
+.growl-content {
+    flex-grow: 1;
+    margin-right: 12px;
+}
+
+.growl-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin: 0 0 4px 0;
+}
+
+.growl-message {
+    font-size: 0.875rem;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Close Button */
+.growl-close {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+    flex-shrink: 0;
+}
+
+.growl-close:hover {
+    opacity: 1;
+}
+
+.growl-close svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Success Variant */
+.growl-success {
+    background-color: #ecfdf5;
+    border-left-color: #10b981;
+    color: #065f46;
+}
+.growl-success .growl-icon { color: #059669; }
+.growl-success .growl-close { color: #065f46; }
+
+/* Error Variant */
+.growl-error {
+    background-color: #fef2f2;
+    border-left-color: #ef4444;
+    color: #991b1b;
+}
+.growl-error .growl-icon { color: #dc2626; }
+.growl-error .growl-close { color: #991b1b; }
+
+/* Warning Variant */
+.growl-warning {
+    background-color: #fffbeb;
+    border-left-color: #f59e0b;
+    color: #92400e;
+}
+.growl-warning .growl-icon { color: #d97706; }
+.growl-warning .growl-close { color: #92400e; }
+
+/* Keyframe Animation */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
